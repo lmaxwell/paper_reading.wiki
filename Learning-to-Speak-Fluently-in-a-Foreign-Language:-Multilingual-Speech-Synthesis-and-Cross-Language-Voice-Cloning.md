@@ -10,19 +10,22 @@
 2. incoporating a adversarial loss term to encourage the model to disentangle speaker identity( perfectly correlated with language in training data) from speech content
 3. futurer scaling up the model by training on multiple speakers of each language, and incoporating an autoencoder input
 
-第一点：比较了grapheme/utf-8/phoneme input , 结论是phoneme input represention 最好
 
-第二点：[domain advesarial trainig](https://arxiv.org/pdf/1505.07818.pdf)[3] 分离speaker identity 和 speech content
-
-第三点: 每种语言多说话人联合训练，为使第二点有效，加入language embedding。除此以外还加入一个vae[2]来表达 latent factors in the training audio, e.g. prosody or background noise
-
-## Introduction
-
-**Contributions**
+## 贡献
 1. evaluating the effect of using different text input representations in a multilingual TTS model
 2. introducing a pre-input token speaker-advesarial loss to enable cross-lingual voice transfer when only one training speaker is available for each language
 3. incoporatint an explicit language embedding to the input, which enabling moderate control of speech accent, independent of speaker identity, when the training data contains multiple speakers per language
 
+## 总结
+
+这篇文章是在近期的一系列文章 （tacotron,gst-tacotron, gmm-vae[2] 以及 [3])的基础上，实现多语言，多说话人，以及风格控制的语音合成。
+
+
+第一点：比较了多语言场景下，grapheme/utf-8/phoneme input , 结论是phoneme input represention 最好
+
+第二点：[domain advesarial trainig](https://arxiv.org/pdf/1505.07818.pdf)[3] 分离speaker identity 和 speech content
+
+第三点: 每种语言多说话人联合训练，为使第二点有效，加入language embedding。除此以外还加入一个vae[2]来表达 latent factors in the training audio, e.g. prosody or background noise
 
 ## 主要相关paper:
 1. [Disentangling correlated speaker and noise for speech synthesis via data augmentation and adversarial factorization](https://openreview.net/pdf?id=Bkg9ZeBB37)
