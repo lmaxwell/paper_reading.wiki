@@ -21,11 +21,14 @@
 这篇文章是在近期的一系列文章 （tacotron,gst-tacotron, gmm-vae[2] 以及 [3])的基础上，实现多语言，多说话人，以及风格控制的语音合成。
 
 
-第一点：比较了多语言场景下，grapheme/utf-8/phoneme input , 结论是phoneme input represention 最好
+1. **输入编码** 
+比较了多语言场景下，grapheme/utf-8/phoneme input , 结论是phoneme input represention 最好
 
-第二点：[domain advesarial trainig](https://arxiv.org/pdf/1505.07818.pdf)[3] 分离speaker identity 和 speech content
+2. **domain advesarial training[3]** 
+分离speaker identity(& language) 和 speech content , 使得 text encoder的结果与语言和说话人无关，同时在decoder部分加入language和speaker embedding
 
-第三点: 每种语言多说话人联合训练，为使第二点有效，加入language embedding。除此以外还加入一个vae[2]来表达 latent factors in the training audio, e.g. prosody or background noise
+3. **VAE[2]**
+加入一个vae[2]来表达 latent factors in the training audio, e.g. prosody or background noise
 
 ## 主要相关paper:
 1. [Disentangling correlated speaker and noise for speech synthesis via data augmentation and adversarial factorization](https://openreview.net/pdf?id=Bkg9ZeBB37)
